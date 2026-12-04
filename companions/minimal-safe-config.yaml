@@ -1,0 +1,29 @@
+# Target: ~/.hermes/profiles/sandbox-learn/config.yaml
+# Purpose: Minimal, safety-first config for 8 GB MacBook Air + zero-cost learning
+# Never place API keys or tokens in this file (use ~/.hermes/profiles/sandbox-learn/.env).
+
+model:
+  provider: openrouter
+  default: "nvidia/nemotron-3-super-120b-a12b:free" # Verify active :free ID at openrouter.ai/models?max_price=0
+
+approvals:
+  mode: manual                    # Always ask human before dangerous shell commands
+  timeout: 300
+  cron_mode: deny                 # Never auto-approve dangerous commands in scheduled jobs
+  single_query_mode: deny         # Deny dangerous commands in one-shot -q runs
+  unattended_mode: deny           # Deny dangerous commands in unattended turns
+  mcp_reload_confirm: true
+  destructive_slash_confirm: true
+
+skills:
+  write_approval: true            # Stage agent-created/edited skills for human approval first
+
+memory:
+  write_approval: true            # Review memory writes before they persist
+
+web:
+  extract_char_limit: 15000       # Keep context compact on rate-limited free tiers
+  extract_timeout: 60
+
+terminal:
+  backend: local                  # Avoid heavy Docker VMs on 8 GB RAM unless needed
